@@ -43,30 +43,28 @@
 //  * counterFactory.decrement() - зменшує значення лічильника на 1
 //  */
 
-const counterFactory = function () {
+const counterFactory = (function () { 
     let count = 0;
 
-    return function () {
-        return {
-            value(n) {
-                if (n !== undefined) {
-                    count = n;
-                }
-                return count;
-            },
-
-            increment() {
-                count++;
-                return count;
-            },
-
-            decrement() {
-                count--;
-                return count;
+    return {
+        value(n) {
+            if (n !== undefined) {
+                count = n;
             }
-        };
-    };
-};
+            return count;
+        },
+
+        increment() {
+            count++;
+            return count;
+        },
+
+        decrement() {
+            count--;
+            return count;
+        }
+    }
+})()
 
 
 
@@ -77,7 +75,7 @@ const counterFactory = function () {
 // console.log(counterFactory.value()) // 3
 // counterFactory.decrement()
 // counterFactory.decrement()
-// console.log(counterFactory.value()) // 1
+ //console.log(counterFactory.value()) // 1
 // console.log(counterFactory.value(100)) // 100
 // counterFactory.decrement()
 // console.log(counterFactory.value()) // 99
